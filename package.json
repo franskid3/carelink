@@ -1,0 +1,14 @@
+{
+  "name": "fulafia-carelink",
+  "private": true,
+  "description": "Vital signs monitoring and patient records prototype, College of Health Sciences, Federal University of Lafia",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "npm --prefix server install && npm --prefix client install --include=dev && npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "seed": "npm --prefix server run seed",
+    "sim": "npm --prefix server run sim --"
+  }
+}

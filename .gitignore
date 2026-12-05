@@ -1,0 +1,32 @@
+# Dependencies (npm recreates these)
+node_modules/
+
+# Build output (Render rebuilds it)
+client/dist/
+dev-dist/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archives
+*.zip
+
+# ESP32 firmware build files, if you add the firmware to this repo
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+dependencies.lock

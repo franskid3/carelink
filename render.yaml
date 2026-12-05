@@ -1,0 +1,43 @@
+# Render Blueprint: creates the web service and its PostgreSQL database.
+# In the Render dashboard: New > Blueprint > select this repository.
+# Check plan names and prices on render.com before applying; adjust if Render has changed them.
+services:
+  - type: web
+    name: fulafia-carelink
+    runtime: node
+    region: frankfurt
+    plan: starter          # paid instances do not sleep; "free" sleeps after inactivity and drops the device connection
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TZ
+        value: Africa/Lagos
+      - key: DATABASE_URL
+        fromDatabase:
+          name: carelink-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SEED_DEMO
+        value: "true"
+      - key: DEMO_DEVICE_TOKEN
+        sync: false
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_SUBJECT
+        sync: false
+
+databases:
+  - name: carelink-db
+    region: frankfurt
+    plan: free             # free Render databases expire after a limited period; use a paid plan for anything you keep
+    databaseName: carelink
