@@ -72,10 +72,10 @@ export default function Layout() {
             {label}
           </NavLink>
         ))}
-        <div className="sidebar-foot">
+        {/* <div className="sidebar-foot">
           <img src={BRAND.logos.nunsa} alt="NUNSA FULafia Chapter logo" />
           <small>In partnership with {BRAND.association}</small>
-        </div>
+        </div> */}
       </aside>
       <div className="main">
         <header className="topbar">
