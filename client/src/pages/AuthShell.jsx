@@ -10,10 +10,10 @@ export default function AuthShell({ title, subtitle, children }) {
           Connected vitals monitoring, waiting room, consultation notes, prescriptions, lab results and patient
           accounts in one place.
         </p>
-        <div className="partners">
+        {/* <div className="partners">
           <img src={BRAND.logos.nunsa} alt="NUNSA FULafia Chapter logo" />
           <span>In partnership with<br />{BRAND.association}</span>
-        </div>
+        </div> */}
       </section>
       <section className="auth-panel">
         <div className="auth-box">
